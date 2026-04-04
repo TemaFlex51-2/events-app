@@ -1,0 +1,535 @@
+.events-page {
+    min-height: 100vh;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 5vw, 2.5rem) 3rem;
+    background: linear-gradient(165deg, #faf6f1 0%, #f0ebe4 45%, #e8e2d8 100%);
+    font-family: 'SFPro', 'ProximaNova', system-ui, sans-serif;
+    color: #2a2420;
+}
+
+.events-page__inner {
+    max-width: 52rem;
+    margin: 0 auto;
+}
+
+.events-page__title {
+    font-family: 'GilroyHeavy', 'Comfortaa', system-ui, sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #1f1a17;
+    margin-bottom: 0.35rem;
+}
+
+.events-page__subtitle {
+    font-size: 0.95rem;
+    color: #6b635c;
+    margin-bottom: 1.75rem;
+    line-height: 1.45;
+}
+
+.events-page__state {
+    font-size: 0.95rem;
+    color: #6b635c;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+}
+
+.events-page__state--error {
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    background: rgba(139, 74, 58, 0.08);
+    border: 1px solid rgba(139, 74, 58, 0.2);
+    color: #5c3d34;
+}
+
+.events-page__state--error p {
+    margin-bottom: 0.75rem;
+}
+
+.events-page__retry {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.55rem 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #fff8f0;
+    background: linear-gradient(160deg, #7d5a47 0%, #5c4336 100%);
+}
+
+.events-page__retry:focus-visible {
+    outline: 2px solid #7d5a47;
+    outline-offset: 2px;
+}
+
+.events-page__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.events-page__item {
+    width: 100%;
+}
+
+/* —— Горизонтальная карточка —— */
+
+button.event-card__open {
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    min-height: 7.5rem;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+/* Flex внутри <button> задаём на обёртке — иначе часть браузеров схлопывает колонку с текстом */
+.event-card__open-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 7.5rem;
+    width: 100%;
+    min-width: 0;
+}
+
+button.event-card__open:focus-visible {
+    outline: 2px solid #7d5a47;
+    outline-offset: -2px;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 7.5rem;
+    background: #fffef9;
+    border-radius: 14px;
+    border: 1px solid rgba(107, 79, 62, 0.12);
+    box-shadow:
+        0 1px 2px rgba(45, 38, 32, 0.04),
+        0 8px 24px rgba(45, 38, 32, 0.06);
+    overflow: hidden;
+    transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.event-card:hover {
+    border-color: rgba(107, 79, 62, 0.22);
+    box-shadow:
+        0 2px 4px rgba(45, 38, 32, 0.06),
+        0 12px 32px rgba(45, 38, 32, 0.1);
+    transform: translateY(-2px);
+}
+
+.event-card__date {
+    flex-shrink: 0;
+    width: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.75rem 0.5rem;
+    background: linear-gradient(160deg, #7d5a47 0%, #5c4336 100%);
+    color: #fff8f0;
+    text-align: center;
+}
+
+.event-card__date-day {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.event-card__date-month {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.92;
+}
+
+.event-card__date-weekday {
+    font-size: 0.65rem;
+    opacity: 0.75;
+    margin-top: 0.15rem;
+}
+
+.event-card__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.15rem 1rem 1.25rem;
+    gap: 0.4rem;
+}
+
+.event-card__title {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #1f1a17;
+    letter-spacing: -0.02em;
+}
+
+.event-card__location {
+    font-size: 0.78rem;
+    color: #7a726b;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    line-height: 1.35;
+}
+
+.event-card__location::before {
+    content: '';
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-top: 0.28rem;
+    border-radius: 50%;
+    background: #c4a882;
+    box-shadow: 0 0 0 2px rgba(196, 168, 130, 0.35);
+}
+
+.event-card__desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #524c47;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+.event-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+}
+
+.event-card__price {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #4a3d32;
+}
+
+.event-card__price--free {
+    color: #3d7a5c;
+    font-size: 0.95rem;
+}
+
+.event-card__price-old {
+    font-size: 0.85rem;
+    color: #9a928a;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.event-card__price-special {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #8b4a3a;
+}
+
+@media (max-width: 520px) {
+    .event-card__open-inner {
+        flex-direction: column;
+        min-height: unset;
+    }
+
+    .event-card__date {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        gap: 0.65rem;
+        padding: 0.65rem 1rem;
+    }
+
+    .event-card__date-day {
+        font-size: 1.5rem;
+    }
+
+    .event-card__date-weekday {
+        margin-top: 0;
+        margin-left: 0.25rem;
+    }
+}
+
+/* —— Кнопка регистрации —— */
+
+.event-register-btn {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.15s ease;
+}
+
+.event-register-btn:focus-visible {
+    outline: 2px solid #7d5a47;
+    outline-offset: 2px;
+}
+
+.event-register-btn--card {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 0.72rem 1rem;
+    border: none;
+    border-top: 1px solid rgba(107, 79, 62, 0.12);
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(180deg, rgba(125, 90, 71, 0.1) 0%, rgba(92, 67, 54, 0.16) 100%);
+    color: #fffef9;
+    text-shadow: 0 1px 0 rgba(45, 38, 32, 0.2);
+}
+
+.event-register-btn--card:hover {
+    background: linear-gradient(180deg, rgba(125, 90, 71, 0.18) 0%, rgba(92, 67, 54, 0.24) 100%);
+}
+
+.event-register-btn--card:active {
+    transform: scale(0.99);
+}
+
+.event-register-btn--overlay {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.9rem 1.1rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #7d5a47 0%, #5c4336 100%);
+    color: #fff8f0;
+    box-shadow: 0 4px 14px rgba(92, 67, 54, 0.35);
+}
+
+.event-register-btn--overlay:hover {
+    filter: brightness(1.05);
+}
+
+.event-register-btn--overlay:active {
+    transform: scale(0.99);
+}
+
+/* —— Полноэкранные детали события —— */
+
+.event-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0;
+    font-family: 'SFPro', 'ProximaNova', system-ui, sans-serif;
+}
+
+.event-overlay__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(32, 26, 22, 0.48);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.event-overlay__panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: #fffef9;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 40px rgba(45, 38, 32, 0.18);
+    animation: event-overlay-panel-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.event-overlay__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 0.5rem 0.35rem;
+    background: linear-gradient(180deg,
+            #fffef9 70%,
+            rgba(255, 254, 249, 0.92) 100%);
+}
+
+.event-overlay__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin-right: 0.25rem;
+    border: none;
+    border-radius: 12px;
+    background: rgba(107, 79, 62, 0.1);
+    color: #3d332c;
+    font-size: 1.65rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.event-overlay__close:hover {
+    background: rgba(107, 79, 62, 0.18);
+}
+
+.event-overlay__close:focus-visible {
+    outline: 2px solid #7d5a47;
+    outline-offset: 2px;
+}
+
+.event-overlay__close-icon {
+    display: block;
+    margin-top: -0.1em;
+}
+
+.event-overlay__date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    margin: 0 1.25rem 1rem;
+    padding: 1rem 1.1rem;
+    background: linear-gradient(160deg, #7d5a47 0%, #5c4336 100%);
+    color: #fff8f0;
+    border-radius: 14px;
+}
+
+.event-overlay__date-day {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.event-overlay__date-rest {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.event-overlay__content {
+    padding: 0 1.25rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.event-overlay__title {
+    font-family: 'GilroyHeavy', system-ui, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #1f1a17;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+}
+
+.event-overlay__location {
+    font-size: 0.88rem;
+    color: #6b635c;
+    line-height: 1.45;
+    margin-bottom: 1.1rem;
+    padding-left: 0.65rem;
+    border-left: 3px solid #c4a882;
+}
+
+.event-overlay__desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #3f3a36;
+    margin-bottom: 1.5rem;
+    white-space: pre-wrap;
+}
+
+.event-overlay__prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+}
+
+@keyframes event-overlay-panel-up {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 640px) {
+    .event-overlay {
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .event-overlay__panel {
+        min-height: unset;
+        max-height: min(90dvh, 720px);
+        max-width: 26rem;
+        border-radius: 18px;
+        box-shadow:
+            0 4px 8px rgba(45, 38, 32, 0.06),
+            0 24px 48px rgba(45, 38, 32, 0.14);
+        animation-name: event-overlay-panel-fade;
+    }
+
+    .event-overlay__header {
+        padding-top: 0.5rem;
+        border-radius: 18px 18px 0 0;
+    }
+
+    @keyframes event-overlay-panel-fade {
+        from {
+            opacity: 0;
+            transform: scale(0.96) translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-overlay__panel {
+        animation: none;
+    }
+}
