@@ -10,7 +10,7 @@ interface EventCardProps {
 }
 
 const EventCard = ({ event, onOpen, onRegister }: EventCardProps) => {
-    const { day, month, weekday, year } = getEventDateParts(event.date);
+    const { day, month, weekday, year, iso } = getEventDateParts(event.date);
 
     return (
         <div className="event-card">
@@ -24,7 +24,7 @@ const EventCard = ({ event, onOpen, onRegister }: EventCardProps) => {
                 <div className="event-card__open-inner">
                     <time
                         className="event-card__date"
-                        dateTime={event.date}
+                        dateTime={iso}
                         aria-label={`Дата: ${day} ${month} ${year}, ${weekday}`}
                     >
                         <span className="event-card__date-day">{day}</span>

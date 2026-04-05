@@ -23,14 +23,21 @@ export const EVENT_WEEKDAYS_SHORT = [
     "сб",
 ] as const;
 
-export function parseEventDate(iso: string): Date {
-    return new Date(`${iso}T12:00:00`);
+/** ISO `YYYY-MM-DD` или строка даты HTTP/GMT из API */
+export function parseEventDate(raw: string): Date {
+    const s = raw.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+        return new Date(`${s}T12:00:00`);
+    }
+    return new Date(s);
 }
 
-export function getEventDateParts(iso: string) {
-    const d = parseEventDate(iso);
+export function getEventDateParts(dateStr: string) {
+    const d = parseEventDate(dateStr);
     return {
         date: d,
+        /** Для атрибута `datetime` у `<time>` */
+        iso: d.toISOString(),
         day: d.getDate(),
         month: EVENT_MONTHS_SHORT[d.getMonth()] ?? "",
         weekday: EVENT_WEEKDAYS_SHORT[d.getDay()] ?? "",

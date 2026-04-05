@@ -17,7 +17,7 @@ export function EventDetailOverlay({
     onRegister,
 }: EventDetailOverlayProps) {
     const closeRef = useRef<HTMLButtonElement>(null);
-    const { day, month, weekday, year } = getEventDateParts(event.date);
+    const { day, month, weekday, year, iso } = getEventDateParts(event.date);
 
     useEffect(() => {
         const prevOverflow = document.body.style.overflow;
@@ -65,7 +65,7 @@ export function EventDetailOverlay({
 
                 <time
                     className="event-overlay__date"
-                    dateTime={event.date}
+                    dateTime={iso}
                 >
                     <span className="event-overlay__date-day">{day}</span>
                     <span className="event-overlay__date-rest">

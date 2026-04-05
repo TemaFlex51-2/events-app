@@ -1,6 +1,7 @@
 import type { Event } from "../interfaces/Event";
 
 const CAFE_LOCATION = "Кафе «Страницы», ул. Пушкина, 10";
+const MOCK_OWNER_ID = 0;
 
 export const CAFE_EVENTS: Event[] = [
     {
@@ -12,6 +13,9 @@ export const CAFE_EVENTS: Event[] = [
         special_price: 450,
         date: "2026-04-10",
         location: CAFE_LOCATION,
+        owner_id: MOCK_OWNER_ID,
+        status: "published",
+        clients: [],
     },
     {
         id: "2",
@@ -22,6 +26,8 @@ export const CAFE_EVENTS: Event[] = [
         special_price: 1200,
         date: "2026-04-12",
         location: CAFE_LOCATION,
+        owner_id: MOCK_OWNER_ID,
+        status: "published",
     },
     {
         id: "3",
@@ -32,6 +38,9 @@ export const CAFE_EVENTS: Event[] = [
         special_price: 0,
         date: "2026-04-15",
         location: CAFE_LOCATION,
+        owner_id: MOCK_OWNER_ID,
+        status: "published",
+        clients: [1001, 1002],
     },
     {
         id: "4",
@@ -42,6 +51,8 @@ export const CAFE_EVENTS: Event[] = [
         special_price: 800,
         date: "2026-04-20",
         location: CAFE_LOCATION,
+        owner_id: MOCK_OWNER_ID,
+        status: "published",
     },
     {
         id: "5",
@@ -52,5 +63,7 @@ export const CAFE_EVENTS: Event[] = [
         special_price: 250,
         date: "2026-04-25",
         location: CAFE_LOCATION,
+        owner_id: MOCK_OWNER_ID,
+        status: "published",
     },
 ];
