@@ -12,7 +12,7 @@ const EventsPage = () => {
     const [openEvent, setOpenEvent] = useState<Event | null>(null);
     const handleClose = useCallback(() => setOpenEvent(null), []);
 
-    const { data, isPending, isError, error, refetch } = useQuery({
+    const { data, isPending, isError,error, refetch } = useQuery({
         queryKey: eventsQueryKey,
         queryFn: getEventsList,
     });
@@ -20,7 +20,7 @@ const EventsPage = () => {
     return (
         <main className="events-page">
             <div className="events-page__inner">
-                <h1 className="events-page__title">События в кафе</h1>
+                <h1 className="events-page__title">Мероприятия</h1>
                 <p className="events-page__subtitle">
                     Концерты, мастер-классы и встречи — бронируйте места заранее.
                 </p>
