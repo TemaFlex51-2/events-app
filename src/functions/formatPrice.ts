@@ -1,3 +1,4 @@
-export const formatPrice = (price: number): string => {
-    return price === 0 ? "Бесплатно" : `${price} ₽`;
-};
+/** Сумма в рублях с разрядами для ru-RU */
+export function formatRubles(amount: number): string {
+    return `${amount.toLocaleString("ru-RU")} ₽`;
+}

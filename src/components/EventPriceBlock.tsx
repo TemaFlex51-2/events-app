@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Event } from "../interfaces/Event";
+import { formatRubles } from "../functions/formatPrice";
 
 interface EventPriceBlockProps {
     event: Event;
@@ -27,18 +28,16 @@ export function EventPriceBlock({ event, className }: EventPriceBlockProps) {
         return wrap(
             <>
                 <span className="event-card__price-old">
-                    {event.price.toLocaleString("ru-RU")} ₽
+                    {formatRubles(event.price)}
                 </span>
                 <span className="event-card__price-special">
-                    {event.special_price.toLocaleString("ru-RU")} ₽
+                    {formatRubles(event.special_price)}
                 </span>
             </>,
         );
     }
 
     return wrap(
-        <span className="event-card__price">
-            {event.price.toLocaleString("ru-RU")} ₽
-        </span>,
+        <span className="event-card__price">{formatRubles(event.price)}</span>,
     );
 }

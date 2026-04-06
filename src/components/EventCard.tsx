@@ -6,10 +6,11 @@ import EventRegisterButton from "./EventRegisterButton";
 interface EventCardProps {
     event: Event;
     onOpen: () => void;
+    onEdit: () => void;
     onRegister?: (event: Event) => void;
 }
 
-const EventCard = ({ event, onOpen, onRegister }: EventCardProps) => {
+const EventCard = ({ event, onOpen, onEdit, onRegister }: EventCardProps) => {
     const { day, month, weekday, year, iso } = getEventDateParts(event.date);
 
     return (
@@ -38,6 +39,13 @@ const EventCard = ({ event, onOpen, onRegister }: EventCardProps) => {
                         <EventPriceBlock event={event} className="event-card__footer" />
                     </div>
                 </div>
+            </button>
+            <button
+                type="button"
+                className="event-card__edit"
+                onClick={onEdit}
+            >
+                Редактировать
             </button>
             <EventRegisterButton
                 event={event}

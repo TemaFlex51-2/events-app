@@ -1,29 +1,39 @@
 import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { USE_ONLY_MOCK_EVENTS } from "../config/eventsMode";
+import { formatApiError } from "../functions/formatApiError";
 import type { Event } from "../interfaces/Event";
-import { getEventsList } from "../services/api/getEventsList";
+import { eventsListQueryKey } from "../queryKeys";
+import { fetchEventsList } from "../services/api/fetchEventsList";
 import EventCard from "./EventCard";
 import { EventDetailOverlay } from "./EventDetailOverlay";
 import "../css/EventsPage.css";
 
-const eventsQueryKey = ["events"] as const;
+interface EventsPageProps {
+    onOpenCreate: () => void;
+    onEditEvent: (event: Event) => void;
+}
 
-const EventsPage = () => {
+const EventsPage = ({ onOpenCreate, onEditEvent }: EventsPageProps) => {
     const [openEvent, setOpenEvent] = useState<Event | null>(null);
     const handleClose = useCallback(() => setOpenEvent(null), []);
 
-    const { data, isPending, isError,error, refetch } = useQuery({
-        queryKey: eventsQueryKey,
-        queryFn: getEventsList,
+    const { data, isPending, isError, error, refetch } = useQuery({
+        queryKey: eventsListQueryKey,
+        queryFn: fetchEventsList,
     });
 
     return (
-        <main className="events-page">
+        <main className="events-page events-page--with-fab">
             <div className="events-page__inner">
-                <h1 className="events-page__title">Мероприятия</h1>
-                <p className="events-page__subtitle">
-                    Концерты, мастер-классы и встречи — бронируйте места заранее.
-                </p>
+                <div className="events-page__header-block">
+                    <h1 className="events-page__title">Мероприятия</h1>
+                    <p className="events-page__subtitle">
+                        {USE_ONLY_MOCK_EVENTS
+                            ? "Сейчас список из демо-данных (без API)."
+                            : "Данные загружаются с сервера."}
+                    </p>
+                </div>
 
                 {isPending ? (
                     <p className="events-page__state" role="status">
@@ -34,8 +44,10 @@ const EventsPage = () => {
                 {isError ? (
                     <div className="events-page__state events-page__state--error">
                         <p>
-                            Не удалось загрузить события
-                            {error instanceof Error ? `: ${error.message}` : "."}
+                            {formatApiError(
+                                error,
+                                "Не удалось загрузить события",
+                            )}
                         </p>
                         <button
                             type="button"
@@ -58,12 +70,22 @@ const EventsPage = () => {
                                 <EventCard
                                     event={event}
                                     onOpen={() => setOpenEvent(event)}
+                                    onEdit={() => onEditEvent(event)}
                                 />
                             </li>
                         ))}
                     </ul>
                 ) : null}
             </div>
+
+            <button
+                type="button"
+                className="events-page__fab"
+                onClick={onOpenCreate}
+            >
+                Создать мероприятие
+            </button>
+
             {openEvent ? (
                 <EventDetailOverlay
                     event={openEvent}
