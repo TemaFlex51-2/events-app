@@ -141,22 +141,9 @@ input:-webkit-autofill:active {
 	/* Чтобы не было мигания фона */
 }
 
-@font-face {
-	font-family: 'GilroyHeavy';
-	src: url('/src/assets/fonts/Gilroy-Heavy.ttf') format('truetype');
-}
-
-@font-face {
-	font-family: 'SFPro';
-	src: url('/src/assets/fonts/SF-Pro-Display-Regular.ttf') format('truetype');
-}
-
-@font-face {
-	font-family: 'ProximaNova';
-	src: url('/src/assets/fonts/Proxima-Nova.ttf');
-}
-
-@font-face {
-	font-family: 'Comfortaa';
-	src: url('/src/assets//fonts//Comfortaa-Light.ttf')
-}
+/*
+ * Кастомные шрифты: пути вида /src/assets/... есть только в dev Vite.
+ * На проде по этому URL часто отдаётся HTML → «Failed to decode font» / OTS error.
+ * Положите .ttf в public/fonts/ и подключите так:
+ * @font-face { font-family: 'SFPro'; src: url('/fonts/YourFont.ttf') format('truetype'); font-display: swap; }
+ */

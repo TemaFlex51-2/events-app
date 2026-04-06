@@ -28,11 +28,9 @@ const EventsPage = ({ onOpenCreate, onEditEvent }: EventsPageProps) => {
             <div className="events-page__inner">
                 <div className="events-page__header-block">
                     <h1 className="events-page__title">Мероприятия</h1>
-                    <p className="events-page__subtitle">
-                        {USE_ONLY_MOCK_EVENTS
-                            ? "Сейчас список из демо-данных (без API)."
-                            : "Данные загружаются с сервера."}
-                    </p>
+                    {USE_ONLY_MOCK_EVENTS &&
+                        <p className="events-page__subtitle">"Сейчас список из демо-данных (без API)." </p>
+                    }
                 </div>
 
                 {isPending ? (

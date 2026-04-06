@@ -6,9 +6,8 @@ import {
     parseEventDate,
 } from "../functions/eventDate";
 import {
-    buildCreateEventPayload,
-    EVENT_FORM_STATUS_OPTIONS,
-    type EventFormStatus,
+    buildEventBodyFields,
+    eventFormStatusLabel,
     toEventFormStatus,
 } from "../functions/eventForm";
 import { formatApiError } from "../functions/formatApiError";
@@ -29,9 +28,10 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
 
     const defaultDt = formatDateForDatetimeLocalInput(new Date());
 
-    const [status, setStatus] = useState<EventFormStatus>(() =>
-        editingEvent ? toEventFormStatus(editingEvent.status) : "published",
-    );
+    const lockedEditStatus = isEdit
+        ? toEventFormStatus(editingEvent.status)
+        : null;
+
     const [name, setName] = useState(() => editingEvent?.name ?? "");
     const [description, setDescription] = useState(
         () => editingEvent?.description ?? "",
@@ -45,8 +45,8 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
     const [dateLocal, setDateLocal] = useState(() =>
         editingEvent
             ? formatDateForDatetimeLocalInput(
-                  parseEventDate(editingEvent.date),
-              )
+                parseEventDate(editingEvent.date),
+            )
             : defaultDt,
     );
     const [location, setLocation] = useState(
@@ -55,7 +55,11 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
 
     const mutation = useMutation({
         mutationFn: (payload: CreateEventPayload) =>
-            persistEvent(editingEvent, payload),
+            persistEvent(
+                editingEvent,
+                payload,
+                lockedEditStatus ?? undefined,
+            ),
         onSuccess: async () => {
             await queryClient.invalidateQueries({
                 queryKey: eventsInvalidationKey,
@@ -73,8 +77,7 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
             return;
         }
 
-        const payload = buildCreateEventPayload({
-            status,
+        const body = buildEventBodyFields({
             name,
             description,
             price: priceN,
@@ -83,7 +86,7 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
             location,
         });
 
-        mutation.mutate(payload);
+        mutation.mutate(body);
     };
 
     const submitErrorFallback = isEdit
@@ -118,24 +121,16 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
                     onSubmit={handleSubmit}
                     noValidate
                 >
-                    <label className="create-event-form__field">
-                        <span className="create-event-form__label">Статус</span>
-                        <select
-                            className="create-event-form__input"
-                            value={status}
-                            onChange={(ev) =>
-                                setStatus(ev.target.value as EventFormStatus)
-                            }
-                        >
-                            {EVENT_FORM_STATUS_OPTIONS.map(
-                                ({ value, label }) => (
-                                    <option key={value} value={value}>
-                                        {label}
-                                    </option>
-                                ),
-                            )}
-                        </select>
-                    </label>
+                    {isEdit && lockedEditStatus != null ? (
+                        <div className="create-event-form__field">
+                            <span className="create-event-form__label">
+                                Статус
+                            </span>
+                            <div className="create-event-form__readonly">
+                                {eventFormStatusLabel(lockedEditStatus)}
+                            </div>
+                        </div>
+                    ) : null}
 
                     <label className="create-event-form__field">
                         <span className="create-event-form__label">Название</span>
@@ -245,8 +240,8 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
                         {mutation.isPending
                             ? "Отправка…"
                             : isEdit
-                              ? "Сохранить"
-                              : "Создать мероприятие"}
+                                ? "Сохранить"
+                                : "Создать мероприятие"}
                     </button>
                 </form>
             </div>

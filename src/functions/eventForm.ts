@@ -1,6 +1,9 @@
-import type { CreateEventPayload } from "../services/api/createEvent";
+import type {
+    CreateEventPayload,
+    EventLifecycleStatus,
+} from "../services/api/createEvent";
 
-export type EventFormStatus = CreateEventPayload["status"];
+export type EventFormStatus = EventLifecycleStatus;
 
 export const EVENT_FORM_STATUS_OPTIONS: {
     value: EventFormStatus;
@@ -11,6 +14,13 @@ export const EVENT_FORM_STATUS_OPTIONS: {
     { value: "archived", label: "В архиве" },
     { value: "canceled", label: "Отменено" },
 ];
+
+export function eventFormStatusLabel(status: EventFormStatus): string {
+    return (
+        EVENT_FORM_STATUS_OPTIONS.find((o) => o.value === status)?.label ??
+        status
+    );
+}
 
 export function toEventFormStatus(raw: string): EventFormStatus {
     if (
@@ -24,8 +34,8 @@ export function toEventFormStatus(raw: string): EventFormStatus {
     return "published";
 }
 
-export function buildCreateEventPayload(fields: {
-    status: EventFormStatus;
+/** Поля тела запроса без `status` (создание и общая часть обновления) */
+export function buildEventBodyFields(fields: {
     name: string;
     description: string;
     price: number;
@@ -34,12 +44,11 @@ export function buildCreateEventPayload(fields: {
     location: string;
 }): CreateEventPayload {
     return {
-        status: fields.status,
         name: fields.name.trim(),
         description: fields.description.trim(),
         price: fields.price,
         special_price: fields.specialPrice,
-        date: { $date: fields.when.toISOString() },
+        date: fields.when.toISOString(),
         location: fields.location.trim(),
     };
 }

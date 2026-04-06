@@ -1,10 +1,13 @@
-import type { CreateEventPayload } from "./createEvent";
+import type { CreateEventPayload, EventLifecycleStatus } from "./createEvent";
 import { apiClient } from "./axiosSettings";
 
-export type UpdateEventPayload = CreateEventPayload & { id: string };
+export type UpdateEventPayload = CreateEventPayload & {
+    id: string;
+    status: EventLifecycleStatus;
+};
 
 /**
- * PUT /api/events — обновление мероприятия (тело с полем id и полями как при создании).
+ * PUT /api/events — текущий `status` обязателен вместе с остальными полями.
  */
 export async function updateEvent(
     payload: UpdateEventPayload,

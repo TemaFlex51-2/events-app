@@ -116,6 +116,16 @@ button.create-event-page__back {
     box-shadow: 0 0 0 2px rgba(125, 90, 71, 0.2);
 }
 
+.create-event-form__readonly {
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    border: 1px dashed rgba(107, 79, 62, 0.28);
+    background: rgba(107, 79, 62, 0.05);
+    color: #524c47;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
 .create-event-form__error {
     padding: 0.75rem 0.85rem;
     border-radius: 10px;
