@@ -163,3 +163,42 @@ button.create-event-page__back {
     outline: 2px solid #7d5a47;
     outline-offset: 2px;
 }
+
+.create-event-success-toast {
+    position: fixed;
+    z-index: 10000;
+    left: 50%;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    max-width: min(22rem, calc(100vw - 2rem));
+    padding: 0.85rem 1.2rem;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    color: #fff8f0;
+    background: linear-gradient(160deg, #3d7a5c 0%, #2d5c45 100%);
+    box-shadow:
+        0 4px 20px rgba(45, 92, 69, 0.35),
+        0 1px 0 rgba(255, 255, 255, 0.15) inset;
+    animation: create-event-toast-in 0.25s ease-out both;
+}
+
+@keyframes create-event-toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .create-event-success-toast {
+        animation: none;
+    }
+}

@@ -1,5 +1,10 @@
 import { apiClient } from "./axiosSettings";
 
+/** Дата в формате MongoDB Extended JSON для тела POST/PUT */
+export interface CreateEventDateField {
+    $date: string;
+}
+
 export type EventLifecycleStatus =
     | "new"
     | "published"
@@ -12,8 +17,7 @@ export interface CreateEventPayload {
     description: string;
     price: number;
     special_price: number;
-    /** ISO-8601, например `2024-10-30T10:00:00.000Z` */
-    date: string;
+    date: CreateEventDateField;
     location: string;
 }
 

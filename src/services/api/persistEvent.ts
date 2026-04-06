@@ -14,7 +14,11 @@ export async function persistEvent(
 ): Promise<unknown> {
     if (USE_ONLY_MOCK_EVENTS) {
         if (editing != null && statusForEdit !== undefined) {
-            return mockUpdateEvent(editing.id, { ...body, status: statusForEdit });
+            return mockUpdateEvent(editing.id, {
+                ...body,
+                status: statusForEdit,
+                owner_id: editing.owner_id,
+            });
         }
         if (editing == null) {
             return mockCreateEvent(body);
@@ -24,6 +28,7 @@ export async function persistEvent(
         return updateEvent({
             id: editing.id,
             status: statusForEdit,
+            owner_id: editing.owner_id,
             ...body,
         });
     } else if (editing == null) {

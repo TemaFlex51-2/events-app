@@ -26,7 +26,7 @@ export async function mockCreateEvent(
         description: payload.description,
         price: payload.price,
         special_price: payload.special_price,
-        date: payload.date,
+        date: payload.date.$date,
         location: payload.location,
         owner_id: 0,
         status: MOCK_CREATED_STATUS,
@@ -37,7 +37,10 @@ export async function mockCreateEvent(
 
 export async function mockUpdateEvent(
     id: string,
-    payload: CreateEventPayload & { status: EventLifecycleStatus },
+    payload: CreateEventPayload & {
+        status: EventLifecycleStatus;
+        owner_id: number;
+    },
 ): Promise<Event> {
     await sleep(160);
     const i = events.findIndex((e) => e.id === id);
@@ -51,9 +54,10 @@ export async function mockUpdateEvent(
         description: payload.description,
         price: payload.price,
         special_price: payload.special_price,
-        date: payload.date,
+        date: payload.date.$date,
         location: payload.location,
         status: payload.status,
+        owner_id: payload.owner_id,
     };
     events = [...events.slice(0, i), next, ...events.slice(i + 1)];
     return next;

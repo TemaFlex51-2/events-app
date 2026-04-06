@@ -4,6 +4,7 @@ import { apiClient } from "./axiosSettings";
 export type UpdateEventPayload = CreateEventPayload & {
     id: string;
     status: EventLifecycleStatus;
+    owner_id: number;
 };
 
 /**

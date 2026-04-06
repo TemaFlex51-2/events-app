@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { USE_ONLY_MOCK_EVENTS } from "../config/eventsMode";
 import {
     formatDateForDatetimeLocalInput,
@@ -53,6 +53,23 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
         () => editingEvent?.location ?? "",
     );
 
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+    const goBack = useCallback(() => {
+        setSuccessMessage(null);
+        onBack();
+    }, [onBack]);
+
+    const SUCCESS_TOAST_MS = 2200;
+
+    useEffect(() => {
+        if (successMessage == null) return;
+        const id = window.setTimeout(() => {
+            goBack();
+        }, SUCCESS_TOAST_MS);
+        return () => window.clearTimeout(id);
+    }, [successMessage, goBack]);
+
     const mutation = useMutation({
         mutationFn: (payload: CreateEventPayload) =>
             persistEvent(
@@ -64,7 +81,11 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
             await queryClient.invalidateQueries({
                 queryKey: eventsInvalidationKey,
             });
-            onBack();
+            setSuccessMessage(
+                isEdit
+                    ? "Изменения сохранены"
+                    : "Мероприятие успешно создано",
+            );
         },
     });
 
@@ -100,7 +121,7 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
                     <button
                         type="button"
                         className="create-event-page__back"
-                        onClick={onBack}
+                        onClick={goBack}
                     >
                         ← К мероприятиям
                     </button>
@@ -235,7 +256,9 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
                     <button
                         type="submit"
                         className="create-event-form__submit"
-                        disabled={mutation.isPending}
+                        disabled={
+                            mutation.isPending || successMessage != null
+                        }
                     >
                         {mutation.isPending
                             ? "Отправка…"
@@ -245,6 +268,16 @@ const CreateEventPage = ({ onBack, editingEvent }: CreateEventPageProps) => {
                     </button>
                 </form>
             </div>
+
+            {successMessage ? (
+                <div
+                    className="create-event-success-toast"
+                    role="status"
+                    aria-live="polite"
+                >
+                    {successMessage}
+                </div>
+            ) : null}
         </main>
     );
 };

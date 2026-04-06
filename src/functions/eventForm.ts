@@ -48,7 +48,7 @@ export function buildEventBodyFields(fields: {
         description: fields.description.trim(),
         price: fields.price,
         special_price: fields.specialPrice,
-        date: fields.when.toISOString(),
+        date: { $date: fields.when.toISOString() },
         location: fields.location.trim(),
     };
 }
